@@ -39,6 +39,7 @@
             line-height: 1.6;
         }
 
+        /* ── HEADER ── */
         .header {
             background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 40%, var(--primary-mid) 100%);
             color: white; padding: 50px 20px 40px; text-align: center;
@@ -69,6 +70,7 @@
             display: flex; justify-content: center; gap: 8px; padding: 16px 20px;
             background: var(--bg-white); border-bottom: 1px solid var(--border-color);
             flex-wrap: wrap; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
         .nav-tab {
             padding: 10px 22px; border-radius: 8px; cursor: pointer;
@@ -94,25 +96,31 @@
         }
         .section-header h2 { font-size: 1.6rem; margin-bottom: 6px; }
 
-        /* ── DASHBOARD BANNER ── */
-        .dashboard-banner {
-            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
-            border: 2px solid var(--success-green);
-            border-radius: 14px; padding: 24px 28px; margin-bottom: 24px;
-            box-shadow: var(--shadow);
+        /* ── DASHBOARD CTA BANNER ── */
+        .dashboard-cta {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+            border-radius: 14px; padding: 28px 32px; margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(26,35,126,0.25);
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 20px; flex-wrap: wrap;
         }
-        .dashboard-banner h3 { font-size: 1.1rem; color: #1B5E20; display: flex; align-items: center; gap: 10px; }
-        .dashboard-banner p { color: #2E7D32; font-size: 0.92rem; margin-top: 8px; }
-        .dashboard-banner .btn-dashboard {
-            display: inline-flex; align-items: center; gap: 8px;
-            margin-top: 14px; padding: 12px 24px; border-radius: 10px;
-            background: var(--success-green); color: white;
-            font-weight: 700; font-size: 0.95rem; text-decoration: none;
-            transition: all 0.2s ease; border: none; cursor: pointer;
+        .dashboard-cta-text h3 {
+            color: white; font-size: 1.15rem; font-weight: 700;
+            display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
         }
-        .dashboard-banner .btn-dashboard:hover {
-            background: #2E7D32; transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(67,160,71,0.3);
+        .dashboard-cta-text p { color: rgba(255,255,255,0.8); font-size: 0.9rem; max-width: 520px; }
+        .dashboard-cta-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 28px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+            color: var(--primary-dark); font-weight: 800; font-size: 1rem;
+            text-decoration: none; white-space: nowrap;
+            transition: all 0.2s ease; flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(249,168,37,0.4);
+        }
+        .dashboard-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(249,168,37,0.5);
         }
 
         /* ── TRACK CARDS ── */
@@ -123,12 +131,6 @@
             border-top: 4px solid var(--primary-color); position: relative; overflow: hidden;
         }
         .track-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
-        .track-card::after {
-            content: '→'; position: absolute; top: 24px; right: 24px;
-            font-size: 1.2rem; color: var(--text-secondary);
-            opacity: 0; transition: all 0.2s ease;
-        }
-        .track-card:hover::after { opacity: 1; transform: translateX(4px); }
         .track-card.ai { border-top-color: var(--accent-gold); }
         .track-card.onboarding { border-top-color: var(--success-green); }
         .track-card.tools { border-top-color: var(--tools-indigo); }
@@ -144,178 +146,45 @@
         .track-remaining.pending { background: #FFF3E0; color: #E65100; }
         .track-remaining.done { background: var(--success-green-light); color: #2E7D32; }
 
-        /* ── MY STATUS WIDGET ── */
-        .my-status-widget {
-            background: linear-gradient(135deg, #FFF8E1 0%, #FFFDE7 100%);
-            border: 2px solid var(--accent-gold);
-            border-radius: 14px; padding: 20px 22px; margin-top: 14px;
+        /* ── DASHBOARD COMPLETION BANNER (green, inside AI tab) ── */
+        .dashboard-banner {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border: 2px solid var(--success-green);
+            border-radius: 14px; padding: 24px 28px; margin-bottom: 24px;
+            box-shadow: var(--shadow);
         }
-        .my-status-widget-title {
-            font-size: 0.95rem; font-weight: 700; color: var(--primary-dark);
-            display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
-        }
-
-        /* ── EMAIL LOGIN STEP ── */
-        .email-step { display: block; }
-        .status-step { display: none; }
-
-        .email-login-row {
-            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-        }
-        .email-login-label {
-            font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap;
-        }
-        .email-login-input {
-            flex: 1; min-width: 200px; padding: 9px 14px; border-radius: 8px;
-            border: 1.5px solid var(--border-color); font-size: 0.9rem;
-            background: var(--bg-white); color: var(--text-primary);
-            transition: border-color 0.2s;
-        }
-        .email-login-input:focus { outline: none; border-color: var(--accent-gold); }
-        .email-login-btn {
-            padding: 9px 20px; border-radius: 8px; border: none; cursor: pointer;
-            background: var(--primary-color); color: white;
-            font-weight: 700; font-size: 0.88rem; transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .email-login-btn:hover { background: var(--primary-dark); }
-        .email-error {
-            font-size: 0.82rem; color: var(--danger-red); margin-top: 8px;
-            display: none; font-weight: 600;
-        }
-        .email-hint {
-            font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px;
-        }
-
-        /* ── LOGGED-IN HEADER ── */
-        .status-user-row {
-            display: flex; align-items: center; justify-content: space-between;
-            flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-            padding-bottom: 12px; border-bottom: 1px solid rgba(249,168,37,0.3);
-        }
-        .status-user-email {
-            font-size: 0.85rem; font-weight: 700; color: var(--primary-dark);
-            display: flex; align-items: center; gap: 6px;
-        }
-        .status-user-email .dot {
-            width: 8px; height: 8px; border-radius: 50%; background: var(--success-green); display: inline-block;
-        }
-        .status-switch-btn {
-            font-size: 0.78rem; color: var(--text-secondary); cursor: pointer;
-            background: none; border: none; text-decoration: underline; padding: 0;
-        }
-        .status-switch-btn:hover { color: var(--primary-color); }
-
-        /* ── PATHWAY ROWS ── */
-        .my-status-pathways { display: flex; flex-direction: column; gap: 10px; }
-        .my-status-pathway-row {
-            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-        }
-        .my-status-pathway-label {
-            font-size: 0.85rem; font-weight: 600; color: var(--text-primary);
-            min-width: 160px;
-        }
-        .status-select {
-            padding: 7px 12px; border-radius: 8px; border: 1.5px solid var(--border-color);
-            font-size: 0.83rem; font-weight: 600; cursor: pointer;
-            background: var(--bg-white); color: var(--text-primary);
-            transition: border-color 0.2s; min-width: 180px;
-        }
-        .status-select:focus { outline: none; border-color: var(--accent-gold); }
-
-        .status-badge {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 4px 12px; border-radius: 12px; font-size: 0.78rem; font-weight: 700;
-        }
-        .status-badge.not-started { background: #F5F5F5; color: #757575; }
-        .status-badge.in-progress { background: #FFF3E0; color: #E65100; }
-        .status-badge.completed { background: var(--success-green-light); color: #2E7D32; }
-        .status-badge.not-applicable { background: #EDE7F6; color: #4527A0; }
-
-        /* ── PROGRESS BAR ── */
-        .my-status-progress-bar-wrap {
-            margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(249,168,37,0.3);
-        }
-        .my-status-progress-label {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px;
-        }
-        .my-status-progress-label strong { color: var(--primary-dark); font-size: 0.9rem; }
-        .progress-bar-outer { background: #E0E0E0; border-radius: 8px; height: 12px; overflow: hidden; }
-        .progress-bar-inner {
-            height: 100%; border-radius: 8px;
-            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-dark));
-            transition: width 0.5s ease;
-        }
-        .progress-bar-inner.full { background: linear-gradient(90deg, var(--success-green), #2E7D32); }
-
-        /* ── SAVE BUTTON ── */
-        .my-status-save-btn {
-            display: inline-flex; align-items: center; gap: 6px;
-            margin-top: 14px; padding: 9px 20px; border-radius: 8px;
-            background: var(--accent-gold); color: var(--primary-dark);
-            font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer;
+        .dashboard-banner h3 { font-size: 1.1rem; color: #1B5E20; display: flex; align-items: center; gap: 10px; }
+        .dashboard-banner p { color: #2E7D32; font-size: 0.92rem; margin-top: 8px; }
+        .dashboard-banner .btn-dashboard {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 14px; padding: 12px 24px; border-radius: 10px;
+            background: var(--success-green); color: white;
+            font-weight: 700; font-size: 0.95rem; text-decoration: none;
             transition: all 0.2s ease;
         }
-        .my-status-save-btn:hover { background: var(--accent-gold-dark); transform: translateY(-1px); }
-        .my-status-save-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-        .my-status-saved-msg {
-            display: none; margin-top: 10px; font-size: 0.82rem;
-            color: var(--success-green); font-weight: 600;
-        }
-        .my-status-error-msg {
-            display: none; margin-top: 10px; font-size: 0.82rem;
-            color: var(--danger-red); font-weight: 600;
-        }
-        .status-loading {
-            font-size: 0.82rem; color: var(--text-secondary); margin-top: 8px; display: none;
+        .dashboard-banner .btn-dashboard:hover {
+            background: #2E7D32; transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(67,160,71,0.3);
         }
 
         /* ── TEAM RESOURCES ── */
-        .team-resources-section {
-            background: var(--bg-white); border-radius: 14px; padding: 24px 28px;
-            margin-bottom: 30px; border: 1px solid var(--border-color);
-        }
-        .team-resources-section h3 {
-            font-size: 1rem; color: var(--text-secondary); margin-bottom: 6px;
-            display: flex; align-items: center; gap: 8px;
-        }
-        .team-resources-section .team-note {
-            font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px; font-style: italic;
-        }
+        .team-resources-section { background: var(--bg-white); border-radius: 14px; padding: 24px 28px; margin-bottom: 30px; border: 1px solid var(--border-color); }
+        .team-resources-section h3 { font-size: 1rem; color: var(--text-secondary); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .team-resources-section .team-note { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px; font-style: italic; }
         .team-portal-links { display: flex; gap: 14px; flex-wrap: wrap; }
-        .team-portal-link {
-            display: flex; align-items: center; gap: 10px;
-            padding: 12px 22px; border-radius: 10px;
-            text-decoration: none; font-weight: 600; font-size: 0.92rem;
-            transition: all 0.2s ease; border: 2px solid transparent; cursor: pointer;
-        }
+        .team-portal-link { display: flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: all 0.2s ease; border: 2px solid transparent; }
         .team-portal-link.hpe { background: #E3F2FD; color: var(--hpe-blue); }
         .team-portal-link.hpe:hover { border-color: var(--hpe-blue); box-shadow: 0 4px 12px rgba(21,101,192,0.2); transform: translateY(-2px); }
         .team-portal-link.cro { background: #E0F2F1; color: var(--cro-teal); }
         .team-portal-link.cro:hover { border-color: var(--cro-teal); box-shadow: 0 4px 12px rgba(0,137,123,0.2); transform: translateY(-2px); }
 
         /* ── MODULE CARDS ── */
-        .module-card {
-            background: var(--bg-white); border-radius: 14px; margin-bottom: 16px;
-            box-shadow: var(--shadow); overflow: hidden; transition: all 0.3s ease;
-            border-left: 4px solid transparent;
-        }
-        .module-header {
-            padding: 20px 24px; cursor: pointer; display: flex;
-            justify-content: space-between; align-items: center;
-            border-bottom: 1px solid transparent; transition: all 0.2s ease;
-        }
+        .module-card { background: var(--bg-white); border-radius: 14px; margin-bottom: 16px; box-shadow: var(--shadow); overflow: hidden; transition: all 0.3s ease; }
+        .module-header { padding: 20px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid transparent; transition: all 0.2s ease; }
         .module-header:hover { background: var(--bg-primary); }
         .module-header.expanded { border-bottom-color: var(--border-color); }
         .module-title { display: flex; align-items: center; gap: 14px; }
-        .module-number {
-            background: var(--primary-color); color: white;
-            width: 34px; height: 34px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
-        }
+        .module-number { background: var(--primary-color); color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
         .module-type { font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
         .module-type.required { background: #FFEBEE; color: #C62828; }
         .module-type.managers { background: #F3E5F5; color: #6A1B9A; }
@@ -328,19 +197,11 @@
         .module-content.show { display: block; }
 
         .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
-        .resource-link {
-            display: flex; align-items: center; gap: 10px;
-            padding: 14px 16px; background: var(--bg-white); border-radius: 10px;
-            text-decoration: none; color: var(--text-primary);
-            border: 1px solid var(--border-color); transition: all 0.2s ease; font-size: 0.92rem;
-        }
-        .resource-link:hover { border-color: var(--primary-color); box-shadow: var(--shadow); }
+        .resource-link { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--bg-white); border-radius: 10px; text-decoration: none; color: var(--text-primary); border: 1px solid var(--border-color); transition: all 0.2s ease; font-size: 0.92rem; }
+        .resource-link:hover { border-color: var(--primary-color); box-shadow: var(--shadow); transform: translateY(-1px); }
         .resource-icon { font-size: 1.3rem; }
 
-        .info-box {
-            background: linear-gradient(135deg, var(--primary-light) 0%, #FFFFFF 100%);
-            border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid var(--primary-color);
-        }
+        .info-box { background: linear-gradient(135deg, var(--primary-light) 0%, #FFFFFF 100%); border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid var(--primary-color); }
         .info-box h4 { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-size: 1rem; }
         .info-box ul { margin-left: 20px; color: var(--text-secondary); font-size: 0.92rem; }
         .info-box ul li { margin-bottom: 4px; }
@@ -351,30 +212,15 @@
         .category-divider h3 { font-size: 1.1rem; white-space: nowrap; }
         .category-divider::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
 
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 12px 22px; border-radius: 10px; font-weight: 600;
-            text-decoration: none; transition: all 0.2s ease;
-            cursor: pointer; border: none; font-size: 0.92rem;
-        }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: all 0.2s ease; cursor: pointer; border: none; font-size: 0.92rem; }
         .btn-primary { background: var(--primary-color); color: white; }
-        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
         .btn-gold { background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark)); color: var(--primary-dark); font-weight: 700; }
         .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(249,168,37,0.3); }
 
-        .tools-table {
-            width: 100%; border-collapse: separate; border-spacing: 0;
-            border-radius: 12px; overflow: hidden; margin-top: 16px; box-shadow: var(--shadow);
-        }
-        .tools-table th {
-            background: var(--primary-color); color: white;
-            padding: 14px 18px; text-align: left; font-size: 0.88rem;
-            text-transform: uppercase; letter-spacing: 0.5px;
-        }
-        .tools-table td {
-            padding: 14px 18px; border-bottom: 1px solid var(--border-color);
-            font-size: 0.92rem; background: var(--bg-white);
-        }
+        .tools-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; margin-top: 16px; box-shadow: var(--shadow); }
+        .tools-table th { background: var(--primary-color); color: white; padding: 14px 18px; text-align: left; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tools-table td { padding: 14px 18px; border-bottom: 1px solid var(--border-color); font-size: 0.92rem; background: var(--bg-white); }
         .tools-table tr:last-child td { border-bottom: none; }
         .tools-table tr:hover td { background: var(--bg-primary); }
         .tools-table a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
@@ -384,571 +230,204 @@
         .team-badge.detection { background: #FFEBEE; color: #C62828; }
         .team-badge.seo { background: #E0F2F1; color: #00695C; }
 
-        .footer {
-            text-align: center; padding: 30px; color: var(--text-secondary);
-            border-top: 1px solid var(--border-color); margin-top: 40px; font-size: 0.9rem;
-        }
-        .footer a { color: var(--primary-color); text-decoration: none; }
+        .footer { text-align: center; padding: 30px; color: var(--text-secondary); border-top: 1px solid var(--border-color); margin-top: 40px; font-size: 0.9rem; }
 
         @media (max-width: 600px) {
             .header h1 { font-size: 2rem; }
-            .header-stats { gap: 16px; }
             .track-grid { grid-template-columns: 1fr; }
-            .team-portal-links { flex-direction: column; }
-            .my-status-pathway-label { min-width: 100%; }
+            .dashboard-cta { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-<!-- ════════════ HEADER ════════════ -->
-<div class="header">
-    <div class="header-badge">Global Response Operations</div>
-    <h1>🏛️ GRO Training Portal</h1>
-    <p>Your central hub for onboarding, AI upskilling, tools training, and team-specific resources across Global Response Operations.</p>
-    <div class="header-stats">
-        <div class="header-stat"><div class="stat-value">3</div><div class="stat-label">Training Tracks</div></div>
-        <div class="header-stat"><div class="stat-value">2</div><div class="stat-label">Team Portals</div></div>
-        <div class="header-stat"><div class="stat-value">20+</div><div class="stat-label">Resources</div></div>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-badge">Global Response Operations</div>
+        <h1>🏛️ GRO Training Portal</h1>
+        <p>Your central hub for onboarding, AI upskilling, tools training, and team-specific resources across Global Response Operations.</p>
+        <div class="header-stats">
+            <div class="header-stat"><div class="stat-value">3</div><div class="stat-label">Training Tracks</div></div>
+            <div class="header-stat"><div class="stat-value">2</div><div class="stat-label">Team Portals</div></div>
+            <div class="header-stat"><div class="stat-value">20+</div><div class="stat-label">Resources</div></div>
+        </div>
     </div>
-</div>
 
-<!-- ════════════ NAVIGATION ════════════ -->
-<div class="nav-tabs">
-    <a class="nav-tab active" onclick="showSection('home', this)">🏠 Home</a>
-    <a class="nav-tab" onclick="showSection('roadmap', this)">🗺️ Roadmap</a>
-    <a class="nav-tab" onclick="showSection('ai-steady', this)">🤖 AI Training — Steady State</a>
-    <a class="nav-tab" onclick="showSection('ai-monthly', this)">📅 AI Training — Monthly</a>
-    <a class="nav-tab" onclick="showSection('tools-training', this)">🔧 Tools Trainings</a>
-    <a class="nav-tab" onclick="showSection('resources', this)">📁 All Resources</a>
-</div>
+    <!-- Navigation -->
+    <div class="nav-tabs">
+        <a class="nav-tab active" onclick="showSection('home', this)">🏠 Home</a>
+        <a class="nav-tab" onclick="showSection('roadmap', this)">🗺️ Roadmap</a>
+        <a class="nav-tab" onclick="showSection('ai-steady', this)">🤖 AI Training — Steady State</a>
+        <a class="nav-tab" onclick="showSection('ai-monthly', this)">📅 AI Training — Monthly</a>
+        <a class="nav-tab" onclick="showSection('tools-training', this)">🔧 Tools Trainings</a>
+        <a class="nav-tab" onclick="showSection('resources', this)">📁 All Resources</a>
+    </div>
 
-<div class="container">
+    <div class="container">
 
-    <!-- ════════════ HOME ════════════ -->
-    <div id="home" class="section active">
+        <!-- ════════════ HOME ════════════ -->
+        <div id="home" class="section active">
 
-        <h2 style="margin-bottom: 20px;">🎯 Where to Start</h2>
-        <div class="track-grid">
-            <div class="track-card ai" onclick="showSection('ai-steady', document.querySelector('.nav-tab:nth-child(3)'))">
-                <h3>🤖 AI Training — Steady State</h3>
-                <p>AI upskilling pathways from AI4GO. Complete the Foundations, Designer, and Builder pathways.</p>
-                <span class="track-tag required">⚡ Required — 80% Goal</span>
-                <div class="track-progress">
-                    <div class="track-progress-text">
-                        <span>Tracked via GOLO Dashboard</span>
-                        <span class="track-remaining pending">📊 Dashboard</span>
-                    </div>
+            <!-- GOLO Dashboard CTA -->
+            <div class="dashboard-cta">
+                <div class="dashboard-cta-text">
+                    <h3>📊 Check Your AI Training Status</h3>
+                    <p>Your completion of the AI pathways is tracked automatically via Workday Learning and visible on the GOLO AI Skills Dashboard. Click to see your current progress.</p>
                 </div>
+                <a href="https://www.internalfb.com/unidash/dashboard/7aa6f965-8498-4235-8d8b-cb0cbbea83e8/go_ai_skills_manager_dashboard/" target="_blank" class="dashboard-cta-btn">
+                    View My Status on GOLO Dashboard →
+                </a>
+            </div>
 
-                <!-- ── MY STATUS WIDGET (Home card) ── -->
-                <div class="my-status-widget" id="home-widget" onclick="event.stopPropagation()">
-                    <div class="my-status-widget-title">👤 My Status — AI Training Pathways</div>
-
-                    <!-- Email step -->
-                    <div class="email-step" id="home-email-step">
-                        <div class="email-login-row">
-                            <span class="email-login-label">Meta Email:</span>
-                            <input type="email" id="home-email-input" class="email-login-input"
-                                   placeholder="yourname@meta.com"
-                                   onkeydown="if(event.key==='Enter') loadStatus('home')" />
-                            <button class="email-login-btn" onclick="loadStatus('home')">Load My Status →</button>
+            <h2 style="margin-bottom: 20px;">🎯 Where to Start</h2>
+            <div class="track-grid">
+                <div class="track-card ai" onclick="showSection('ai-steady', document.querySelector('.nav-tab:nth-child(3)'))">
+                    <h3>🤖 AI Training — Steady State</h3>
+                    <p>AI upskilling pathways from AI4GO. Complete the Foundations, Designer, and Builder pathways.</p>
+                    <span class="track-tag required">⚡ Required — 80% Goal</span>
+                    <div class="track-progress">
+                        <div class="track-progress-text">
+                            <span>Tracked via GOLO Dashboard</span>
+                            <span class="track-remaining pending">📊 Auto-tracked</span>
                         </div>
-                        <div class="email-error" id="home-email-error"></div>
-                        <div class="email-hint">Enter your @meta.com email to load or create your progress record.</div>
-                        <div class="status-loading" id="home-loading">⏳ Loading your status…</div>
                     </div>
+                </div>
 
-                    <!-- Status step (shown after email lookup) -->
-                    <div class="status-step" id="home-status-step">
-                        <div class="status-user-row">
-                            <span class="status-user-email"><span class="dot"></span><span id="home-user-label"></span></span>
-                            <button class="status-switch-btn" onclick="switchUser('home')">Switch user</button>
-                        </div>
-                        <div class="my-status-pathways">
-                            <div class="my-status-pathway-row">
-                                <span class="my-status-pathway-label">1. Foundations Pathway</span>
-                                <select class="status-select" id="home-sel-foundations" onchange="updateWidget('home')">
-                                    <option value="not-started">⬜ Not Started</option>
-                                    <option value="in-progress">🔄 In Progress</option>
-                                    <option value="completed">✅ Completed</option>
-                                    <option value="not-applicable">N/A — Not Required</option>
-                                </select>
-                                <span class="status-badge not-started" id="home-badge-foundations">⬜ Not Started</span>
-                            </div>
-                            <div class="my-status-pathway-row">
-                                <span class="my-status-pathway-label">2. Designer Pathway</span>
-                                <select class="status-select" id="home-sel-designer" onchange="updateWidget('home')">
-                                    <option value="not-started">⬜ Not Started</option>
-                                    <option value="in-progress">🔄 In Progress</option>
-                                    <option value="completed">✅ Completed</option>
-                                    <option value="not-applicable">N/A — Not Required</option>
-                                </select>
-                                <span class="status-badge not-started" id="home-badge-designer">⬜ Not Started</span>
-                            </div>
-                            <div class="my-status-pathway-row">
-                                <span class="my-status-pathway-label">3. Builder Pathway</span>
-                                <select class="status-select" id="home-sel-builder" onchange="updateWidget('home')">
-                                    <option value="not-started">⬜ Not Started</option>
-                                    <option value="in-progress">🔄 In Progress</option>
-                                    <option value="completed">✅ Completed</option>
-                                    <option value="not-applicable">N/A — Not Required</option>
-                                </select>
-                                <span class="status-badge not-started" id="home-badge-builder">⬜ Not Started</span>
-                            </div>
-                            <div class="my-status-pathway-row">
-                                <span class="my-status-pathway-label">4. Architect Pathway</span>
-                                <select class="status-select" id="home-sel-architect" onchange="updateWidget('home')">
-                                    <option value="not-started">⬜ Not Started</option>
-                                    <option value="in-progress">🔄 In Progress</option>
-                                    <option value="completed">✅ Completed</option>
-                                    <option value="not-applicable">N/A — People Managers Only</option>
-                                </select>
-                                <span class="status-badge not-started" id="home-badge-architect">⬜ Not Started</span>
-                            </div>
-                        </div>
-                        <div class="my-status-progress-bar-wrap">
-                            <div class="my-status-progress-label">
-                                <span>Overall Completion Progress</span>
-                                <strong id="home-pct">0%</strong>
-                            </div>
-                            <div class="progress-bar-outer">
-                                <div class="progress-bar-inner" id="home-bar" style="width:0%"></div>
-                            </div>
-                        </div>
-                        <button class="my-status-save-btn" id="home-save-btn" onclick="saveStatus('home')">💾 Save My Status</button>
-                        <div class="my-status-saved-msg" id="home-saved-msg">✅ Progress saved!</div>
-                        <div class="my-status-error-msg" id="home-error-msg"></div>
+                <div class="track-card onboarding" onclick="showSection('ai-monthly', document.querySelector('.nav-tab:nth-child(4)'))">
+                    <h3>📅 AI Training — Monthly Updates</h3>
+                    <p>Exploratory resources: video demos, workshops, reading materials, success stories, and more.</p>
+                    <span class="track-tag optional">📖 Optional — Exploratory</span>
+                    <div class="track-progress">
+                        <div class="track-progress-text"><span>Browse at your own pace</span><span class="track-remaining done">Self-paced</span></div>
+                    </div>
+                </div>
+
+                <div class="track-card tools" onclick="showSection('tools-training', document.querySelector('.nav-tab:nth-child(5)'))">
+                    <h3>🔧 GRO Tools Trainings</h3>
+                    <p>Centralized tools training library with short 2-minute Tiny Training Tapes for the most-used GRO tools.</p>
+                    <span class="track-tag reference">📚 Reference Library</span>
+                    <div class="track-progress">
+                        <div class="track-progress-text"><span>8 tools covered</span><span class="track-remaining done">Self-serve</span></div>
                     </div>
                 </div>
             </div>
 
-            <div class="track-card onboarding" onclick="showSection('ai-monthly', document.querySelector('.nav-tab:nth-child(4)'))">
-                <h3>📅 AI Training — Monthly Updates</h3>
-                <p>Exploratory resources: video demos, workshops, reading materials, success stories, and more.</p>
-                <span class="track-tag optional">📖 Optional — Exploratory</span>
-                <div class="track-progress">
-                    <div class="track-progress-text">
-                        <span>Browse at your own pace</span>
-                        <span class="track-remaining done">Self-paced</span>
-                    </div>
+            <div class="team-resources-section">
+                <h3>🏛️ Team-Specific Resources</h3>
+                <p class="team-note">Visit your team's portal if applicable — these contain team-specific playbooks and training.</p>
+                <div class="team-portal-links">
+                    <a href="https://www.internalfb.com/intern/px/p/8Qz9k" target="_blank" class="team-portal-link hpe">🔷 HPE Training Portal →</a>
+                    <a href="https://www.internalfb.com/intern/px/p/8SwWC" target="_blank" class="team-portal-link cro">🟢 CRO Training Portal →</a>
                 </div>
             </div>
 
-            <div class="track-card tools" onclick="showSection('tools-training', document.querySelector('.nav-tab:nth-child(5)'))">
-                <h3>🔧 GRO Tools Trainings</h3>
-                <p>Centralized tools training library with short 2-minute Tiny Training Tapes for the most-used GRO tools.</p>
-                <span class="track-tag reference">📚 Reference Library</span>
-                <div class="track-progress">
-                    <div class="track-progress-text">
-                        <span>8 tools covered</span>
-                        <span class="track-remaining done">Self-serve</span>
-                    </div>
+            <div class="info-box gold">
+                <h4>💡 New to GRO?</h4>
+                <p style="color: var(--text-secondary); font-size: 0.92rem;">Start with the <strong>AI Training — Steady State</strong> tab to complete required AI pathways, then explore <strong>Tools Trainings</strong> for hands-on tool guides. Monthly AI updates are optional but highly encouraged!</p>
+                <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="javascript:void(0)" onclick="showSection('ai-steady', document.querySelector('.nav-tab:nth-child(3)'))" class="btn btn-gold">▶️ Start AI Training</a>
+                    <a href="https://www.internalfb.com/unidash/dashboard/7aa6f965-8498-4235-8d8b-cb0cbbea83e8/go_ai_skills_manager_dashboard/" target="_blank" class="btn btn-primary">📊 View My Status</a>
                 </div>
             </div>
         </div>
 
-        <!-- ═══ TEAM-SPECIFIC RESOURCES ═══ -->
-        <div class="team-resources-section">
-            <h3>🏛️ Team-Specific Resources</h3>
-            <p class="team-note">Visit your team's portal if applicable — these contain team-specific playbooks and training.</p>
-            <div class="team-portal-links">
-                <a href="https://www.internalfb.com/intern/px/p/8Qz9k" target="_blank" class="team-portal-link hpe">🔷 HPE Training Portal →</a>
-                <a href="https://www.internalfb.com/intern/px/p/8SwWC" target="_blank" class="team-portal-link cro">🟢 CRO Training Portal →</a>
+        <!-- ════════════ ROADMAP ════════════ -->
+        <div id="roadmap" class="section">
+            <div class="section-header" style="border-left-color: var(--accent-purple);">
+                <h2>🗺️ GOLO &amp; GRO Training Program Roadmap Q1/Q2 2026</h2>
+                <p style="color: var(--text-secondary);">High-level overview of strategic priorities for Q1-Q2 2026.</p>
+            </div>
+            <div class="info-box green"><h4>Executive Summary</h4><p style="color: var(--text-secondary);">This roadmap outlines the strategic priorities and projects for the collaborative effort between GOLO and the GRO Training Program. It covers four key themes designed to strengthen learning foundations, embrace cutting-edge AI capabilities, enhance training infrastructure, and maintain operational excellence.</p></div>
+            <div class="module-card"><div class="module-header expanded" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--primary-color);">1</span><div><strong>Theme 1: Foundations</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Establishing a robust and consistent onboarding and foundational training ecosystem.</p></div></div><span class="expand-icon">▼</span></div><div class="module-content show"><div class="info-box"><h4>Key Projects &amp; Goals</h4><ul><li><strong>Holistic Onboarding:</strong> Reassess and streamline the onboarding journey for all GRO teams.</li><li><strong>Mistake Prevention:</strong> Implement standardized onboarding for mistake prevention.</li><li><strong>IS Training Enrollment:</strong> Automate the enrollment of new hires into the IS Training program.</li><li><strong>Surfaces Trainings:</strong> Standardize and improve training for key review protocols.</li></ul></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">2</span><div><strong>Theme 2: AI &amp; Workflow Transformation</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Upskilling team members on AI and integrating cutting-edge AI tools into workflows.</p></div></div><span class="expand-icon">▼</span></div><div class="module-content"><div class="info-box gold"><h4>Key Projects &amp; Goals</h4><ul><li><strong>GO AI Upskilling Program:</strong> Drive completion of Foundations, Designer, and Builder pathways.</li><li><strong>GRO Training Hub:</strong> Create a centralized, AI-searchable repository for all GRO training content.</li><li><strong>AI LearnFest:</strong> Host a half-day event focused on practical AI skills.</li><li><strong>Big Bets Training Support:</strong> Provide scalable training for major AI tools.</li></ul></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--success-green);">3</span><div><strong>Theme 3: Training Infrastructure</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Building scalable, trackable, and well-governed training infrastructure.</p></div></div><span class="expand-icon">▼</span></div><div class="module-content"><div class="info-box green"><h4>Key Projects &amp; Goals</h4><ul><li><strong>Learning Attributes:</strong> Launch trainings with a framework that converts completions into trackable skills.</li><li><strong>Success Measurement Framework:</strong> Establish a standardized roadmap to measure training effectiveness.</li><li><strong>Knowledge Management:</strong> Continue the audit, governance, and migration of documentation.</li></ul></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">4</span><div><strong>Theme 4: Business Priority Trainings</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Ensuring continuous delivery of high-priority and time-sensitive training needs.</p></div></div><span class="expand-icon">▼</span></div><div class="module-content"><div class="info-box"><h4>Key Projects &amp; Goals</h4><ul><li><strong>Expert Review Certification:</strong> Develop and launch a dedicated certification program.</li><li><strong>Policy Change Training:</strong> Create an efficient process for training on policy changes.</li><li><strong>Tool-Specific Trainings:</strong> Deliver trainings for BYOD Classifiers, iHub, and AI Tooling Tuesdays.</li></ul></div></div></div>
+        </div>
+
+        <!-- ════════════ AI TRAINING — STEADY STATE ════════════ -->
+        <div id="ai-steady" class="section">
+            <div class="section-header" style="border-left-color: var(--accent-gold);">
+                <h2>🤖 AI Training — Steady State</h2>
+                <p style="color: var(--text-secondary);">Core AI upskilling pathways from AI4GO. These are not time-bound but required for all GRO team members. <strong>80% completion goal from Global Operations leadership.</strong></p>
+            </div>
+
+            <div class="dashboard-banner">
+                <h3>📊 Your Progress is Tracked Automatically</h3>
+                <p>Completion of these pathways is recorded through Workday Learning and reflected on the GOLO AI Skills Dashboard. Complete the courses on the linked platforms — your progress updates automatically. No manual tracking needed.</p>
+                <a href="https://www.internalfb.com/unidash/dashboard/7aa6f965-8498-4235-8d8b-cb0cbbea83e8/go_ai_skills_manager_dashboard/" target="_blank" class="btn-dashboard">📊 Check My Status on GOLO Dashboard →</a>
+            </div>
+
+            <div class="info-box gold">
+                <h4>🎯 AI4GO Learning Portal</h4>
+                <p style="color: var(--text-secondary); margin-top: 6px;">All pathways live under the central AI4GO hub. Bookmark it and complete your pathways there — your progress syncs to the GOLO dashboard automatically.</p>
+                <div style="margin-top: 10px;"><a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways" target="_blank" class="btn btn-gold">🔗 Open AI4GO Hub</a></div>
+            </div>
+
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">1</span><div><strong>Foundations Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Becoming an AI-Forward Organization: Championing Change in GRO</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type required">🆕 Required — New Hires</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="info-box"><h4>📋 About This Pathway</h4><p style="color: var(--text-secondary);">This is the first step in your AI journey. For new hires joining GRO. Covers foundational concepts and the AI transformation vision.</p><p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.88rem;"><strong>Modules tracked:</strong> AI Essentials, Prompt Engineering Fundamentals, Context Engineering Fundamentals, Knowledge Check, Internal Tools Mastery</p></div><div class="resource-grid"><a href="https://www.myworkday.com/facebook/learning/course/85c8cbb1ff0010009163703be2d00000?type=9882927d138b100019b928e75843018d" target="_blank" class="resource-link"><span class="resource-icon">🎓</span><span>Launch in Workday Learning</span></a><a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways" target="_blank" class="resource-link"><span class="resource-icon">🏠</span><span>AI4GO Hub</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">2</span><div><strong>Designer Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Design AI solutions for Meta workflows</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type required">⚡ Required — All Teams</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="info-box"><h4>📋 About This Pathway</h4><p style="color: var(--text-secondary);">Step-by-step modules for designing AI solutions. 80% completion goal from John Devine at Global Operations level.</p><p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.88rem;"><strong>Modules tracked:</strong> Mastering Self-Regulation, Discovering your AI Opportunity, Designing Solutions with AI</p></div><div class="resource-grid"><a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-2-designer" target="_blank" class="resource-link"><span class="resource-icon">🎨</span><span>Launch Designer Pathway</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">3</span><div><strong>Builder Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Learn to build AI-enabled tools with Vibe-Coding</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type required">⚡ Required — All Teams</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="info-box"><h4>📋 About This Pathway</h4><p style="color: var(--text-secondary);">Hands-on pathway for building AI tools. Covers Vibe-Coding 101 &amp; 201, from basics to advanced.</p><p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.88rem;"><strong>Modules tracked:</strong> Vibe-Coding 101, Vibe-Coding 201</p></div><div class="resource-grid"><a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-3-builder" target="_blank" class="resource-link"><span class="resource-icon">🔨</span><span>Launch Builder Pathway</span></a><a href="https://docs.google.com/document/d/1ojjoaV4v5xsDRJyu4zREQK70xH4Wq6-620oHoZY8nJY/edit?usp=sharing" target="_blank" class="resource-link"><span class="resource-icon">📖</span><span>Vibe-Coding 101 &amp; 201 Guide</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--accent-purple);">4</span><div><strong>Architect Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Advanced AI leadership for People Managers</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type managers">👔 People Managers Only</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="info-box"><h4>🚧 Coming Soon</h4><p style="color: var(--text-secondary);">The Architect Pathway for People Managers is currently under development. Check back for updates.</p></div></div></div>
+        </div>
+
+        <!-- ════════════ AI TRAINING — MONTHLY ════════════ -->
+        <div id="ai-monthly" class="section">
+            <div class="section-header" style="border-left-color: var(--success-green);">
+                <h2>📅 AI Training — Monthly Updates &amp; Resources</h2>
+                <p style="color: var(--text-secondary);">Exploratory and optional resources updated regularly.</p>
+            </div>
+            <div class="category-divider"><h3>🎯 GRO &amp; Integrity AI Big Bets</h3></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">★</span><div><strong>Integrity AI Integrations Roadmap</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Q1 &amp; Q2 Big Bets — what's coming</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type roadmap">🔮 Roadmap</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="info-box"><h4>Q1 Initiatives</h4><ul><li>Decision Dossier — Agentic Scaling</li><li>Agent Connect (Copilot, MetaGen Solas, Case Summaries, AI Response Suggestion)</li><li>LLM-Driven Deterrence &amp; Automation</li></ul></div><div class="info-box"><h4>Q2 Initiatives</h4><ul><li>SSR Auditing &amp; Eligibility</li><li>Integrity Agent / Centra Redesign</li><li>Sherlock Agent &amp; IRCA improvements</li><li>AI-Assisted Lead generation and fanout (SHARK)</li></ul></div></div></div>
+            <div class="category-divider"><h3>🎥 Video Recordings &amp; Demos</h3></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: #1565C0;">▶</span><div><strong>AI Tooling Tuesday: Talk, Don't Type!</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Superwhisper &amp; Wisprflow — Collin Parker</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type video">🎥 Video</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://fb.workplace.com/groups/320162480735083/permalink/892746423476683/" target="_blank" class="resource-link"><span class="resource-icon">▶️</span><span>Watch Video</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: #1565C0;">▶</span><div><strong>From Ideas to Impact with Manus</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Building custom AI tools — Nahum Chew</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type video">🎥 Video</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://fb.workplace.com/groups/320162480735083/permalink/898802072871118/" target="_blank" class="resource-link"><span class="resource-icon">▶️</span><span>Watch Demo</span></a></div></div></div>
+            <div class="category-divider"><h3>📖 Reading Resources &amp; Self-Serve Modules</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
+                <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home" target="_blank" class="resource-link"><span class="resource-icon">🏠</span><div><strong>AI4GO Learning Hub</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Central portal for all AI pathways</p></div></a>
+                <a href="https://docs.google.com/document/d/1ojjoaV4v5xsDRJyu4zREQK70xH4Wq6-620oHoZY8nJY/edit?usp=sharing" target="_blank" class="resource-link"><span class="resource-icon">💻</span><div><strong>Vibe-Coding 101 &amp; 201 Guide</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">From basics to advanced — Allen Koh</p></div></a>
+                <a href="https://fburl.com/manus" target="_blank" class="resource-link"><span class="resource-icon">🤖</span><div><strong>Manus Academy</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Self-serve Manus AI learning</p></div></a>
+                <a href="https://fb.workplace.com/groups/320162480735083/permalink/874945658590093/" target="_blank" class="resource-link"><span class="resource-icon">🆕</span><div><strong>New Hire? New to AI?</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Quickstart roadmap — Yasmin Sakalla</p></div></a>
+                <a href="https://fb.workplace.com/groups/963436095771959/permalink/1183145907134309/" target="_blank" class="resource-link"><span class="resource-icon">📝</span><div><strong>AI Coding Best Practices</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Guidelines — Yasmin Sakalla</p></div></a>
+            </div>
+            <div class="category-divider"><h3>🛠️ Workshop &amp; Training Opportunities (Feb 2026)</h3></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--warning-orange);">W</span><div><strong>Vibe-Coding 101 Workshop</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Interactive — no coding experience required</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type workshop">🛠️ Workshop</span><span class="expand-icon">▼</span></div></div><div class="module-content"><p style="color: var(--text-secondary); margin-bottom: 12px;">POCs: Allen Koh, Ananya Marathe, Yasmin Sakalla</p><div class="resource-grid"><a href="https://www.myworkday.com/facebook/email-universal/inst/17815$712/rel-task/2997$10951.htmld" target="_blank" class="resource-link"><span class="resource-icon">📝</span><span>Register for 101</span></a><a href="https://docs.google.com/document/d/1km9PhkcJqkl0yGb3bB37CYbpV-Leu4dETVYyxywMHMg/edit?usp=sharing" target="_blank" class="resource-link"><span class="resource-icon">⚙️</span><span>Setup Instructions</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--warning-orange);">W</span><div><strong>Vibe-Coding 201 Workshop</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Advanced AI-powered tool building</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="module-type workshop">🛠️ Workshop</span><span class="expand-icon">▼</span></div></div><div class="module-content"><p style="color: var(--text-secondary); margin-bottom: 12px;">POCs: Allen Koh, Ananya Marathe, Yasmin Sakalla</p><div class="resource-grid"><a href="https://www.myworkday.com/facebook/email-universal/inst/17815$711/rel-task/2997$10951.htmld" target="_blank" class="resource-link"><span class="resource-icon">📝</span><span>Register for 201</span></a></div></div></div>
+            <div class="category-divider"><h3>📚 Past Workshops &amp; Hackathons</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
+                <a href="https://fb.workplace.com/groups/320162480735083/permalink/881901381227854/" target="_blank" class="resource-link"><span class="resource-icon">🔧</span><div><strong>Analytics Agent &amp; DevMate Workshop</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Jan 2026 — Amanda Tan, Allen Koh</p></div></a>
+                <a href="https://fb.workplace.com/groups/320162480735083/permalink/888748663876459/" target="_blank" class="resource-link"><span class="resource-icon">🏆</span><div><strong>Jan26 Hackathon: Sanctions Compliance</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Tamer Mograbi, Michele Barros, Ligin George</p></div></a>
+            </div>
+            <div class="category-divider"><h3>🌟 Success Stories &amp; Showcases</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
+                <a href="https://fb.workplace.com/groups/998594810318962/permalink/3266173016894452/" target="_blank" class="resource-link"><span class="resource-icon">🌟</span><div><strong>GO Builders: Non-Engineers Leading AI</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Muriah Henderson</p></div></a>
+                <a href="https://fb.workplace.com/groups/320162480735083/permalink/891642253587100/" target="_blank" class="resource-link"><span class="resource-icon">💡</span><div><strong>Vibe-code: Simple Changes, Real Impact</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Allen Koh</p></div></a>
+            </div>
+            <div class="category-divider"><h3>🧭 Strategic &amp; Goal-Oriented Resources</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
+                <a href="https://fb.workplace.com/groups/998594810318962/permalink/3255455871299500/" target="_blank" class="resource-link"><span class="resource-icon">🎯</span><div><strong>Q1 2026 GO AI FTE Goals</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Muriah Henderson</p></div></a>
+                <a href="https://fb.workplace.com/groups/998594810318962/permalink/3266532060191881/" target="_blank" class="resource-link"><span class="resource-icon">📋</span><div><strong>Scaled Ops 2026 Priorities</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Honora Whitfield</p></div></a>
+                <a href="https://fb.workplace.com/groups/998594810318962/permalink/3266604876851266/" target="_blank" class="resource-link"><span class="resource-icon">🚀</span><div><strong>2026: Future of Integrity &amp; Support with AI</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Kate Gotimer</p></div></a>
             </div>
         </div>
 
-        <div class="info-box gold">
-            <h4>💡 New to GRO?</h4>
-            <p style="color: var(--text-secondary); font-size: 0.92rem;">
-                Start with the <strong>AI Training — Steady State</strong> tab to complete required AI pathways, then explore <strong>Tools Trainings</strong> for hands-on tool guides. Monthly AI updates are optional but highly encouraged!
-            </p>
-            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="javascript:void(0)" onclick="showSection('ai-steady', document.querySelector('.nav-tab:nth-child(3)'))" class="btn btn-gold">▶️ Start AI Training</a>
-                <a href="https://www.internalfb.com/unidash/dashboard/7aa6f965-8498-4235-8d8b-cb0cbbea83e8/go_ai_skills_manager_dashboard/" target="_blank" class="btn btn-primary">📊 View Dashboard</a>
+        <!-- ════════════ TOOLS TRAININGS ════════════ -->
+        <div id="tools-training" class="section">
+            <div class="section-header" style="border-left-color: var(--tools-indigo);">
+                <h2>🔧 GRO Tools Training Library</h2>
+                <p style="color: var(--text-secondary);">Centralized tools training for all GRO teams. Short 2-minute "Tiny Training Tapes" — watch only what you need.</p>
             </div>
-        </div>
-    </div>
-
-    <!-- ════════════ ROADMAP ════════════ -->
-    <div id="roadmap" class="section">
-        <div class="section-header" style="border-left-color: var(--accent-purple);">
-            <h2>🗺️ GOLO &amp; GRO Training Program Roadmap Q1/Q2 2026</h2>
-            <p style="color: var(--text-secondary);">High-level overview of strategic priorities for Q1-Q2 2026, covering Foundations, AI Transformation, Training Infrastructure, and Business Priority Trainings.</p>
-        </div>
-        <div class="info-box green">
-            <h4>Executive Summary</h4>
-            <p style="color: var(--text-secondary);">This roadmap outlines the strategic priorities and projects for the collaborative effort between GOLO (Global Ops Learning Operations) and the GRO Training Program. It covers four key themes designed to strengthen learning foundations, embrace cutting-edge AI capabilities, enhance training infrastructure, and maintain operational excellence.</p>
-        </div>
-        <div class="module-card">
-            <div class="module-header expanded" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--primary-color);">1</span>
-                    <div><strong>Theme 1: Foundations</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Establishing a robust and consistent onboarding and foundational training ecosystem.</p></div>
-                </div>
-                <span class="expand-icon">▼</span>
-            </div>
-            <div class="module-content show">
-                <div class="info-box"><h4>Key Projects &amp; Goals</h4><ul>
-                    <li><strong>Holistic Onboarding:</strong> Reassess and streamline the onboarding journey for all GRO teams, integrating AI upskilling and Basecamp improvements.</li>
-                    <li><strong>Mistake Prevention:</strong> Implement standardized onboarding for mistake prevention, initially focusing on the SEO team.</li>
-                    <li><strong>IS Training Enrollment:</strong> Automate the enrollment of new hires into the IS Training program to reduce manual tasks.</li>
-                    <li><strong>Surfaces Trainings:</strong> Standardize and improve training for key review protocols (IGPR, Threads, Complex Objects, Actor &amp; Strikes).</li>
-                </ul></div>
-            </div>
-        </div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">2</span>
-                    <div><strong>Theme 2: AI &amp; Workflow Transformation</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Upskilling team members on AI and integrating cutting-edge AI tools into workflows.</p></div>
-                </div>
-                <span class="expand-icon">▼</span>
-            </div>
-            <div class="module-content">
-                <div class="info-box gold"><h4>Key Projects &amp; Goals</h4><ul>
-                    <li><strong>GO AI Upskilling Program:</strong> Drive completion of Foundations, Designer, and Builder pathways across all GRO teams.</li>
-                    <li><strong>GRO Training Hub:</strong> Create a centralized, AI-searchable repository for all GRO training content.</li>
-                    <li><strong>AI LearnFest:</strong> Host a half-day event focused on practical AI skills and connecting employees to learning pathways.</li>
-                    <li><strong>Big Bets Training Support:</strong> Provide scalable training for major AI tools like Agent Connect and Decision Dossier.</li>
-                </ul></div>
-            </div>
-        </div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--success-green);">3</span>
-                    <div><strong>Theme 3: Training Infrastructure</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Building scalable, trackable, and well-governed training infrastructure.</p></div>
-                </div>
-                <span class="expand-icon">▼</span>
-            </div>
-            <div class="module-content">
-                <div class="info-box green"><h4>Key Projects &amp; Goals</h4><ul>
-                    <li><strong>Learning Attributes:</strong> Launch trainings with a framework that converts completions into trackable skills for data-driven workforce decisions.</li>
-                    <li><strong>Success Measurement Framework:</strong> Establish a standardized roadmap to measure training effectiveness and ROI.</li>
-                    <li><strong>Knowledge Management:</strong> Continue the audit, governance, and migration of documentation to a centralized knowledge system.</li>
-                </ul></div>
-            </div>
-        </div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--danger-red);">4</span>
-                    <div><strong>Theme 4: Business Priority Trainings</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Ensuring continuous delivery of high-priority and time-sensitive training needs.</p></div>
-                </div>
-                <span class="expand-icon">▼</span>
-            </div>
-            <div class="module-content">
-                <div class="info-box"><h4>Key Projects &amp; Goals</h4><ul>
-                    <li><strong>Expert Review Certification:</strong> Develop and launch a dedicated certification program.</li>
-                    <li><strong>Policy Change Training:</strong> Create an efficient process for training on the increasing volume of policy changes, especially for Escalation-Only teams.</li>
-                    <li><strong>Tool-Specific Trainings:</strong> Deliver trainings for BYOD Classifiers, iHub, and AI Tooling Tuesdays.</li>
-                </ul></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ════════════ AI TRAINING — STEADY STATE ════════════ -->
-    <div id="ai-steady" class="section">
-        <div class="section-header" style="border-left-color: var(--accent-gold);">
-            <h2>🤖 AI Training — Steady State</h2>
-            <p style="color: var(--text-secondary);">Core AI upskilling pathways from AI4GO. These are not time-bound but required for all GRO team members. <strong>80% completion goal from Global Operations leadership.</strong></p>
-        </div>
-
-        <div class="dashboard-banner">
-            <h3>📊 Completion Tracked Officially</h3>
-            <p>Your completion of these pathways is automatically tracked through Workday Learning and visible to managers on the GOLO AI Skills Dashboard. Complete the courses on the linked platforms and your progress will update automatically.</p>
-            <a href="https://www.internalfb.com/unidash/dashboard/7aa6f965-8498-4235-8d8b-cb0cbbea83e8/go_ai_skills_manager_dashboard/" target="_blank" class="btn-dashboard">📊 View Team Completion Dashboard →</a>
-        </div>
-
-        <!-- ── MY STATUS WIDGET (Steady State tab) ── -->
-        <div class="my-status-widget" id="steady-widget" style="margin-bottom: 24px;">
-            <div class="my-status-widget-title">👤 My Personal Status — AI Training Pathways</div>
-
-            <!-- Email step -->
-            <div class="email-step" id="steady-email-step">
-                <div class="email-login-row">
-                    <span class="email-login-label">Meta Email:</span>
-                    <input type="email" id="steady-email-input" class="email-login-input"
-                           placeholder="yourname@meta.com"
-                           onkeydown="if(event.key==='Enter') loadStatus('steady')" />
-                    <button class="email-login-btn" onclick="loadStatus('steady')">Load My Status →</button>
-                </div>
-                <div class="email-error" id="steady-email-error"></div>
-                <div class="email-hint">Enter your @meta.com email to load or create your progress record. Your status is saved to the server and will be here next time you visit.</div>
-                <div class="status-loading" id="steady-loading">⏳ Loading your status…</div>
-            </div>
-
-            <!-- Status step -->
-            <div class="status-step" id="steady-status-step">
-                <div class="status-user-row">
-                    <span class="status-user-email"><span class="dot"></span><span id="steady-user-label"></span></span>
-                    <button class="status-switch-btn" onclick="switchUser('steady')">Switch user</button>
-                </div>
-                <div class="my-status-pathways">
-                    <div class="my-status-pathway-row">
-                        <span class="my-status-pathway-label">1. Foundations Pathway</span>
-                        <select class="status-select" id="steady-sel-foundations" onchange="updateWidget('steady')">
-                            <option value="not-started">⬜ Not Started</option>
-                            <option value="in-progress">🔄 In Progress</option>
-                            <option value="completed">✅ Completed</option>
-                            <option value="not-applicable">N/A — Not Required</option>
-                        </select>
-                        <span class="status-badge not-started" id="steady-badge-foundations">⬜ Not Started</span>
-                    </div>
-                    <div class="my-status-pathway-row">
-                        <span class="my-status-pathway-label">2. Designer Pathway</span>
-                        <select class="status-select" id="steady-sel-designer" onchange="updateWidget('steady')">
-                            <option value="not-started">⬜ Not Started</option>
-                            <option value="in-progress">🔄 In Progress</option>
-                            <option value="completed">✅ Completed</option>
-                            <option value="not-applicable">N/A — Not Required</option>
-                        </select>
-                        <span class="status-badge not-started" id="steady-badge-designer">⬜ Not Started</span>
-                    </div>
-                    <div class="my-status-pathway-row">
-                        <span class="my-status-pathway-label">3. Builder Pathway</span>
-                        <select class="status-select" id="steady-sel-builder" onchange="updateWidget('steady')">
-                            <option value="not-started">⬜ Not Started</option>
-                            <option value="in-progress">🔄 In Progress</option>
-                            <option value="completed">✅ Completed</option>
-                            <option value="not-applicable">N/A — Not Required</option>
-                        </select>
-                        <span class="status-badge not-started" id="steady-badge-builder">⬜ Not Started</span>
-                    </div>
-                    <div class="my-status-pathway-row">
-                        <span class="my-status-pathway-label">4. Architect Pathway</span>
-                        <select class="status-select" id="steady-sel-architect" onchange="updateWidget('steady')">
-                            <option value="not-started">⬜ Not Started</option>
-                            <option value="in-progress">🔄 In Progress</option>
-                            <option value="completed">✅ Completed</option>
-                            <option value="not-applicable">N/A — People Managers Only</option>
-                        </select>
-                        <span class="status-badge not-started" id="steady-badge-architect">⬜ Not Started</span>
-                    </div>
-                </div>
-                <div class="my-status-progress-bar-wrap">
-                    <div class="my-status-progress-label">
-                        <span>Overall Completion Progress</span>
-                        <strong id="steady-pct">0%</strong>
-                    </div>
-                    <div class="progress-bar-outer">
-                        <div class="progress-bar-inner" id="steady-bar" style="width:0%"></div>
-                    </div>
-                </div>
-                <button class="my-status-save-btn" id="steady-save-btn" onclick="saveStatus('steady')">💾 Save My Status</button>
-                <div class="my-status-saved-msg" id="steady-saved-msg">✅ Progress saved!</div>
-                <div class="my-status-error-msg" id="steady-error-msg"></div>
-            </div>
-        </div>
-
-        <div class="info-box gold">
-            <h4>🎯 AI4GO Learning Portal</h4>
-            <p style="color: var(--text-secondary); margin-top: 6px;">All pathways live under the central AI4GO hub. Bookmark it!</p>
-            <div style="margin-top: 10px;">
-                <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways" target="_blank" class="btn btn-gold">🔗 Open AI4GO Hub</a>
-            </div>
-        </div>
-
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">1</span>
-                    <div><strong>Foundations Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Becoming an AI-Forward Organization: Championing Change in GRO</p></div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span class="module-type required">🆕 Required — New Hires</span>
-                    <span class="expand-icon">▼</span>
-                </div>
-            </div>
-            <div class="module-content">
-                <div class="info-box"><h4>📋 About This Pathway</h4>
-                    <p style="color: var(--text-secondary);">This is the first step in your AI journey. For new hires joining GRO. Covers foundational concepts and the AI transformation vision.</p>
-                    <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.88rem;"><strong>Modules tracked:</strong> AI Essentials, Prompt Engineering Fundamentals, Context Engineering Fundamentals, Knowledge Check, Internal Tools Mastery</p>
-                </div>
-                <div class="resource-grid">
-                    <a href="https://www.myworkday.com/facebook/learning/course/85c8cbb1ff0010009163703be2d00000?type=9882927d138b100019b928e75843018d" target="_blank" class="resource-link"><span class="resource-icon">🎓</span><span>Launch in Workday Learning</span></a>
-                    <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways" target="_blank" class="resource-link"><span class="resource-icon">🏠</span><span>AI4GO Hub</span></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">2</span>
-                    <div><strong>Designer Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Design AI solutions for Meta workflows</p></div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span class="module-type required">⚡ Required — All Teams</span>
-                    <span class="expand-icon">▼</span>
-                </div>
-            </div>
-            <div class="module-content">
-                <div class="info-box"><h4>📋 About This Pathway</h4>
-                    <p style="color: var(--text-secondary);">Step-by-step modules for designing AI solutions. 80% completion goal from John Devine at Global Operations level. For all GRO teams.</p>
-                    <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.88rem;"><strong>Modules tracked:</strong> Mastering Self-Regulation, Discovering your AI Opportunity, Designing Solutions with AI</p>
-                </div>
-                <div class="resource-grid">
-                    <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-2-designer" target="_blank" class="resource-link"><span class="resource-icon">🎨</span><span>Launch Designer Pathway</span></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--accent-gold); color: var(--primary-dark);">3</span>
-                    <div><strong>Builder Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Learn to build AI-enabled tools with Vibe-Coding</p></div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span class="module-type required">⚡ Required — All Teams</span>
-                    <span class="expand-icon">▼</span>
-                </div>
-            </div>
-            <div class="module-content">
-                <div class="info-box"><h4>📋 About This Pathway</h4>
-                    <p style="color: var(--text-secondary);">Hands-on pathway for building AI tools. Covers Vibe-Coding 101 &amp; 201, from basics to advanced. 80% completion goal from John Devine at Global Operations level.</p>
-                    <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.88rem;"><strong>Modules tracked:</strong> Vibe-Coding 101, Vibe-Coding 201</p>
-                </div>
-                <div class="resource-grid">
-                    <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-3-builder" target="_blank" class="resource-link"><span class="resource-icon">🔨</span><span>Launch Builder Pathway</span></a>
-                    <a href="https://docs.google.com/document/d/1ojjoaV4v5xsDRJyu4zREQK70xH4Wq6-620oHoZY8nJY/edit?usp=sharing" target="_blank" class="resource-link"><span class="resource-icon">📖</span><span>Vibe-Coding 101 &amp; 201 Guide</span></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title">
-                    <span class="module-number" style="background: var(--accent-purple);">4</span>
-                    <div><strong>Architect Pathway</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Advanced AI leadership for People Managers</p></div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span class="module-type managers">👔 People Managers Only</span>
-                    <span class="expand-icon">▼</span>
-                </div>
-            </div>
-            <div class="module-content">
-                <div class="info-box"><h4>🚧 Coming Soon</h4>
-                    <p style="color: var(--text-secondary);">The Architect Pathway for People Managers is currently under development. Check back for updates.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ════════════ AI TRAINING — MONTHLY UPDATES ════════════ -->
-    <div id="ai-monthly" class="section">
-        <div class="section-header" style="border-left-color: var(--success-green);">
-            <h2>📅 AI Training — Monthly Updates &amp; Resources</h2>
-            <p style="color: var(--text-secondary);">Exploratory and optional resources updated regularly. Videos, workshops, reading materials, and success stories to keep you growing.</p>
-        </div>
-        <div class="category-divider"><h3>🎯 GRO &amp; Integrity AI Big Bets</h3></div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title"><span class="module-number" style="background: var(--danger-red);">★</span><div><strong>Integrity AI Integrations Roadmap</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Q1 &amp; Q2 Big Bets — what's coming</p></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><span class="module-type roadmap">🔮 Roadmap</span><span class="expand-icon">▼</span></div>
-            </div>
-            <div class="module-content">
-                <div class="info-box"><h4>Q1 Initiatives</h4><ul><li>Decision Dossier — Agentic Scaling</li><li>Agent Connect (Copilot, MetaGen Solas, Case Summaries, AI Response Suggestion)</li><li>LLM-Driven Deterrence &amp; Automation (Agile Classifiers, AKWA, Precision Testing)</li></ul></div>
-                <div class="info-box"><h4>Q2 Initiatives</h4><ul><li>SSR Auditing &amp; Eligibility</li><li>Integrity Agent / Centra Redesign</li><li>Sherlock Agent &amp; IRCA improvements</li><li>AI-Assisted Lead generation and fanout (SHARK)</li></ul></div>
-            </div>
-        </div>
-        <div class="category-divider"><h3>🎥 Video Recordings &amp; Demos</h3></div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title"><span class="module-number" style="background: #1565C0;">▶</span><div><strong>AI Tooling Tuesday: Talk, Don't Type!</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Superwhisper &amp; Wisprflow — Collin Parker</p></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><span class="module-type video">🎥 Video</span><span class="expand-icon">▼</span></div>
-            </div>
-            <div class="module-content"><div class="resource-grid"><a href="https://fb.workplace.com/groups/320162480735083/permalink/892746423476683/" target="_blank" class="resource-link"><span class="resource-icon">▶️</span><span>Watch Video</span></a></div></div>
-        </div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title"><span class="module-number" style="background: #1565C0;">▶</span><div><strong>From Ideas to Impact with Manus</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Building custom AI tools — Nahum Chew</p></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><span class="module-type video">🎥 Video</span><span class="expand-icon">▼</span></div>
-            </div>
-            <div class="module-content"><div class="resource-grid"><a href="https://fb.workplace.com/groups/320162480735083/permalink/898802072871118/" target="_blank" class="resource-link"><span class="resource-icon">▶️</span><span>Watch Demo</span></a></div></div>
-        </div>
-        <div class="category-divider"><h3>📖 Reading Resources &amp; Self-Serve Modules</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home" target="_blank" class="resource-link"><span class="resource-icon">🏠</span><div><strong>AI4GO Learning Hub</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Central portal for all AI pathways</p></div></a>
-            <a href="https://docs.google.com/document/d/1ojjoaV4v5xsDRJyu4zREQK70xH4Wq6-620oHoZY8nJY/edit?usp=sharing" target="_blank" class="resource-link"><span class="resource-icon">💻</span><div><strong>Vibe-Coding 101 &amp; 201 Guide</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">From basics to advanced — Allen Koh</p></div></a>
-            <a href="https://fburl.com/manus" target="_blank" class="resource-link"><span class="resource-icon">🤖</span><div><strong>Manus Academy</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Self-serve Manus AI learning</p></div></a>
-            <a href="https://fb.workplace.com/groups/320162480735083/permalink/874945658590093/" target="_blank" class="resource-link"><span class="resource-icon">🆕</span><div><strong>New Hire? New to AI?</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Quickstart roadmap — Yasmin Sakalla</p></div></a>
-            <a href="https://fb.workplace.com/groups/963436095771959/permalink/1183145907134309/" target="_blank" class="resource-link"><span class="resource-icon">📝</span><div><strong>AI Coding Best Practices</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Guidelines — Yasmin Sakalla</p></div></a>
-        </div>
-        <div class="category-divider"><h3>🛠️ Workshop &amp; Training Opportunities (Feb 2026)</h3></div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title"><span class="module-number" style="background: var(--warning-orange);">W</span><div><strong>Vibe-Coding 101 Workshop</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Interactive — no coding experience required</p></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><span class="module-type workshop">🛠️ Workshop</span><span class="expand-icon">▼</span></div>
-            </div>
-            <div class="module-content">
-                <p style="color: var(--text-secondary); margin-bottom: 12px;">POCs: Allen Koh, Ananya Marathe, Yasmin Sakalla</p>
-                <div class="resource-grid">
-                    <a href="https://www.myworkday.com/facebook/email-universal/inst/17815$712/rel-task/2997$10951.htmld" target="_blank" class="resource-link"><span class="resource-icon">📝</span><span>Register for 101</span></a>
-                    <a href="https://docs.google.com/document/d/1km9PhkcJqkl0yGb3bB37CYbpV-Leu4dETVYyxywMHMg/edit?usp=sharing" target="_blank" class="resource-link"><span class="resource-icon">⚙️</span><span>Setup Instructions</span></a>
-                </div>
-            </div>
-        </div>
-        <div class="module-card">
-            <div class="module-header" onclick="toggleModule(this)">
-                <div class="module-title"><span class="module-number" style="background: var(--warning-orange);">W</span><div><strong>Vibe-Coding 201 Workshop</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Advanced AI-powered tool building</p></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><span class="module-type workshop">🛠️ Workshop</span><span class="expand-icon">▼</span></div>
-            </div>
-            <div class="module-content">
-                <p style="color: var(--text-secondary); margin-bottom: 12px;">POCs: Allen Koh, Ananya Marathe, Yasmin Sakalla</p>
-                <div class="resource-grid"><a href="https://www.myworkday.com/facebook/email-universal/inst/17815$711/rel-task/2997$10951.htmld" target="_blank" class="resource-link"><span class="resource-icon">📝</span><span>Register for 201</span></a></div>
-            </div>
-        </div>
-        <div class="category-divider"><h3>📚 Past Workshops &amp; Hackathons</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://fb.workplace.com/groups/320162480735083/permalink/881901381227854/" target="_blank" class="resource-link"><span class="resource-icon">🔧</span><div><strong>Analytics Agent &amp; DevMate Workshop</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Jan 2026 — Amanda Tan, Allen Koh</p></div></a>
-            <a href="https://fb.workplace.com/groups/320162480735083/permalink/888748663876459/" target="_blank" class="resource-link"><span class="resource-icon">🏆</span><div><strong>Jan26 Hackathon: Sanctions Compliance</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Tamer Mograbi, Michele Barros, Ligin George</p></div></a>
-        </div>
-        <div class="category-divider"><h3>🌟 Success Stories &amp; Showcases</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://fb.workplace.com/groups/998594810318962/permalink/3266173016894452/" target="_blank" class="resource-link"><span class="resource-icon">🌟</span><div><strong>GO Builders: Non-Engineers Leading AI</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Muriah Henderson</p></div></a>
-            <a href="https://fb.workplace.com/groups/320162480735083/permalink/891642253587100/" target="_blank" class="resource-link"><span class="resource-icon">💡</span><div><strong>Vibe-code: Simple Changes, Real Impact</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Allen Koh</p></div></a>
-        </div>
-        <div class="category-divider"><h3>🧭 Strategic &amp; Goal-Oriented Resources</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://fb.workplace.com/groups/998594810318962/permalink/3255455871299500/" target="_blank" class="resource-link"><span class="resource-icon">🎯</span><div><strong>Q1 2026 GO AI FTE Goals</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Muriah Henderson</p></div></a>
-            <a href="https://fb.workplace.com/groups/998594810318962/permalink/3266532060191881/" target="_blank" class="resource-link"><span class="resource-icon">📋</span><div><strong>Scaled Ops 2026 Priorities</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Honora Whitfield</p></div></a>
-            <a href="https://fb.workplace.com/groups/998594810318962/permalink/3266604876851266/" target="_blank" class="resource-link"><span class="resource-icon">🚀</span><div><strong>2026: Future of Integrity &amp; Support with AI</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Kate Gotimer</p></div></a>
-        </div>
-        <div class="category-divider"><h3>🔧 Additional Tools &amp; Resources</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-            <a href="https://fb.workplace.com/groups/320162480735083/permalink/885578834193442/" target="_blank" class="resource-link"><span class="resource-icon">⚡</span><div><strong>Metamate, Hatch, Devmate in VSCode</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">AI-native stack — Allen Koh</p></div></a>
-            <a href="https://fb.workplace.com/groups/320162480735083/permalink/888898610528131/" target="_blank" class="resource-link"><span class="resource-icon">🤖</span><div><strong>GO, Get to Know Manus</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Practical guide — Keisto Lucero</p></div></a>
-        </div>
-    </div>
-
-    <!-- ════════════ TOOLS TRAININGS ════════════ -->
-    <div id="tools-training" class="section">
-        <div class="section-header" style="border-left-color: var(--tools-indigo);">
-            <h2>🔧 GRO Tools Training Library</h2>
-            <p style="color: var(--text-secondary);">Centralized tools training for all GRO teams. Each tool features short 2-minute "Tiny Training Tapes" — no need to watch hours-long sessions. Watch only the parts you need.</p>
-        </div>
-        <div class="info-box"><h4>📋 About This Library</h4><ul>
-            <li>Short 2-minute snippets for each tool functionality</li>
-            <li>Caters to all expertise levels — from new hires to veterans</li>
-            <li>Standardized onboarding across all business verticals and timezones</li>
-        </ul><div style="margin-top: 14px;"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="btn btn-primary">📚 Open Full Wiki Library →</a></div></div>
-        <div class="category-divider"><h3>🔍 Detection Tools</h3></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">C</span><div><strong>CENTRA</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: Nick Liu</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="info-box"><h4>📋 Overview</h4><p style="color: var(--text-secondary);">Core detection platform used across GRO. Tiny Training Tapes cover all key functionalities in bite-sized segments.</p></div><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>Centra Tiny Training Tapes</span></a></div></div></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">R</span><div><strong>RICE</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: Yiit Kalpakli</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>RICE Tiny Training Tapes</span></a></div></div></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">U</span><div><strong>UDS</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: Blake Smith</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>UDS Tiny Training Tapes</span></a></div></div></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">A</span><div><strong>ATHENA</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: i3e Team</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>Athena Tiny Training Tapes</span></a></div></div></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">M</span><div><strong>ML Home</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: i3E Team</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>ML Home Tiny Training Tapes</span></a></div></div></div>
-        <div class="category-divider"><h3>🛡️ SEO Tools</h3></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--cro-teal);">I</span><div><strong>IHUB</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">SEO tool — Trainers: Ishaqur Rahman, Anjali Limbu</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge seo">SEO</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>iHub Tiny Training Tapes</span></a></div></div></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--cro-teal);">C</span><div><strong>CEMENT / CONCRETE</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">SEO tool — Trainer: Anjali Limbu</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge seo">SEO</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>CEMENT/CONCRETE Tiny Training Tapes</span></a></div></div></div>
-        <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--cro-teal);">S</span><div><strong>SOLAS</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">SEO tool — Trainers: Andy Thang Nguyen, Eimear Doyle</p></div></div><div style="display: flex; align-items: center; gap: 10px;"><span class="team-badge seo">SEO</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>SOLAS Tiny Training Tapes</span></a></div></div></div>
-        <div class="category-divider"><h3>📊 Quick Reference</h3></div>
-        <table class="tools-table">
-            <thead><tr><th>Tool</th><th>GRO Team</th><th>Trainer</th><th>Training</th></tr></thead>
-            <tbody>
+            <div class="info-box"><h4>📋 About This Library</h4><ul><li>Short 2-minute snippets for each tool functionality</li><li>Caters to all expertise levels — from new hires to veterans</li><li>Standardized onboarding across all business verticals and timezones</li></ul><div style="margin-top: 14px;"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="btn btn-primary">📚 Open Full Wiki Library →</a></div></div>
+            <div class="category-divider"><h3>🔍 Detection Tools</h3></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">C</span><div><strong>CENTRA</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: Nick Liu</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>Centra Tiny Training Tapes</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">R</span><div><strong>RICE</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: Yiit Kalpakli</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>RICE Tiny Training Tapes</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">U</span><div><strong>UDS</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: Blake Smith</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>UDS Tiny Training Tapes</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">A</span><div><strong>ATHENA</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: i3e Team</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>Athena Tiny Training Tapes</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--danger-red);">M</span><div><strong>ML Home</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">Detection tool — Trainer: i3E Team</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge detection">Detection</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>ML Home Tiny Training Tapes</span></a></div></div></div>
+            <div class="category-divider"><h3>🛡️ SEO Tools</h3></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--cro-teal);">I</span><div><strong>IHUB</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">SEO tool — Trainers: Ishaqur Rahman, Anjali Limbu</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge seo">SEO</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>iHub Tiny Training Tapes</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--cro-teal);">C</span><div><strong>CEMENT / CONCRETE</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">SEO tool — Trainer: Anjali Limbu</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge seo">SEO</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>CEMENT/CONCRETE Tiny Training Tapes</span></a></div></div></div>
+            <div class="module-card"><div class="module-header" onclick="toggleModule(this)"><div class="module-title"><span class="module-number" style="background: var(--cro-teal);">S</span><div><strong>SOLAS</strong><p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px;">SEO tool — Trainers: Andy Thang Nguyen, Eimear Doyle</p></div></div><div style="display:flex;align-items:center;gap:10px;"><span class="team-badge seo">SEO</span><span class="expand-icon">▼</span></div></div><div class="module-content"><div class="resource-grid"><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link"><span class="resource-icon">🎬</span><span>SOLAS Tiny Training Tapes</span></a></div></div></div>
+            <div class="category-divider"><h3>📊 Quick Reference</h3></div>
+            <table class="tools-table"><thead><tr><th>Tool</th><th>GRO Team</th><th>Trainer</th><th>Training</th></tr></thead><tbody>
                 <tr><td><strong>CENTRA</strong></td><td><span class="team-badge detection">Detection</span></td><td>Nick Liu</td><td><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank">Tiny Training Tapes →</a></td></tr>
                 <tr><td><strong>RICE</strong></td><td><span class="team-badge detection">Detection</span></td><td>Yiit Kalpakli</td><td><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank">Tiny Training Tapes →</a></td></tr>
                 <tr><td><strong>UDS</strong></td><td><span class="team-badge detection">Detection</span></td><td>Blake Smith</td><td><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank">Tiny Training Tapes →</a></td></tr>
@@ -957,215 +436,56 @@
                 <tr><td><strong>SOLAS</strong></td><td><span class="team-badge seo">SEO</span></td><td>Andy Thang Nguyen, Eimear Doyle</td><td><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank">Tiny Training Tapes →</a></td></tr>
                 <tr><td><strong>ATHENA</strong></td><td><span class="team-badge detection">Detection</span></td><td>i3e Team</td><td><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank">Tiny Training Tapes →</a></td></tr>
                 <tr><td><strong>ML Home</strong></td><td><span class="team-badge detection">Detection</span></td><td>i3E Team</td><td><a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank">Tiny Training Tapes →</a></td></tr>
-            </tbody>
-        </table>
-        <div style="margin-top: 24px;"><div class="info-box"><h4>🔮 What's Next for Tools Training</h4><ul>
-            <li>Bi-yearly video updates to keep training current</li>
-            <li>New tools coming: Decision Dossier, BAT, BIT</li>
-            <li>Interactive refresher trainings with Q&amp;A sessions</li>
-        </ul><p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.88rem;">Have feedback? Use the feedback form at the bottom of the <a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank">wiki page</a> or submit tooling requests via <a href="https://www.internalfb.com/butterfly/form/1928841327564545" target="_blank">this form</a>.</p></div></div>
+            </tbody></table>
+        </div>
+
+        <!-- ════════════ ALL RESOURCES ════════════ -->
+        <div id="resources" class="section">
+            <div class="section-header"><h2>📁 All GRO Training Resources</h2><p style="color: var(--text-secondary);">Quick access to everything across the GRO training ecosystem</p></div>
+            <div class="category-divider"><h3>📊 Completion Tracking</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
+                <a href="https://www.internalfb.com/unidash/dashboard/7aa6f965-8498-4235-8d8b-cb0cbbea83e8/go_ai_skills_manager_dashboard/" target="_blank" class="resource-link" style="border-left: 4px solid var(--success-green);"><span class="resource-icon">📊</span><div><strong>AI Skills Completion Dashboard</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">GOLO — View your training status</p></div></a>
+            </div>
+            <div class="category-divider"><h3>🏛️ Team Training Portals</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
+                <a href="https://www.internalfb.com/intern/px/p/8Qz9k" target="_blank" class="resource-link" style="border-left: 4px solid var(--hpe-blue);"><span class="resource-icon">🔷</span><div><strong>HPE Training Portal</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">High Priority Escalations</p></div></a>
+                <a href="https://www.internalfb.com/intern/px/p/8SwWC" target="_blank" class="resource-link" style="border-left: 4px solid var(--cro-teal);"><span class="resource-icon">🟢</span><div><strong>CRO Training Portal</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Critical Response Operations</p></div></a>
+            </div>
+            <div class="category-divider"><h3>🤖 Required AI Pathways</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
+                <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways" target="_blank" class="resource-link"><span class="resource-icon">🏠</span><div><strong>AI4GO Hub (All Pathways)</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Central AI learning portal</p></div></a>
+                <a href="https://www.myworkday.com/facebook/learning/course/85c8cbb1ff0010009163703be2d00000?type=9882927d138b100019b928e75843018d" target="_blank" class="resource-link"><span class="resource-icon">1️⃣</span><div><strong>Foundations Pathway</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">New hires — Workday</p></div></a>
+                <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-2-designer" target="_blank" class="resource-link"><span class="resource-icon">2️⃣</span><div><strong>Designer Pathway</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Required — All teams</p></div></a>
+                <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-3-builder" target="_blank" class="resource-link"><span class="resource-icon">3️⃣</span><div><strong>Builder Pathway</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Required — All teams</p></div></a>
+            </div>
+            <div class="category-divider"><h3>🔧 Tools Training Library</h3></div>
+            <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                <a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link" style="border-left: 4px solid var(--tools-indigo);"><span class="resource-icon">🔧</span><div><strong>GRO Tools Training Library</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Tiny Training Tapes for 8 core tools</p></div></a>
+                <a href="https://www.internalfb.com/butterfly/form/1928841327564545" target="_blank" class="resource-link"><span class="resource-icon">📝</span><div><strong>Tooling Feedback Form</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Feature requests &amp; tool feedback</p></div></a>
+            </div>
+        </div>
+
+    </div><!-- /container -->
+
+    <div class="footer">
+        <p><strong>GRO Training Portal</strong> • Global Response Operations • Built with 🏛️ for the GRO org</p>
+        <p style="margin-top: 6px;">Questions? Reach out to your manager or training lead</p>
     </div>
 
-    <!-- ════════════ ALL RESOURCES ════════════ -->
-    <div id="resources" class="section">
-        <div class="section-header"><h2>📁 All GRO Training Resources</h2><p style="color: var(--text-secondary);">Quick access to everything across the GRO training ecosystem</p></div>
-        <div class="category-divider"><h3>📊 Completion Tracking</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://www.internalfb.com/unidash/dashboard/7aa6f965-8498-4235-8d8b-cb0cbbea83e8/go_ai_skills_manager_dashboard/" target="_blank" class="resource-link" style="border-left: 4px solid var(--success-green);"><span class="resource-icon">📊</span><div><strong>AI Skills Completion Dashboard</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">GOLO — Manager view of team progress</p></div></a>
-        </div>
-        <div class="category-divider"><h3>🏛️ Team Training Portals</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://www.internalfb.com/intern/px/p/8Qz9k" target="_blank" class="resource-link" style="border-left: 4px solid var(--hpe-blue);"><span class="resource-icon">🔷</span><div><strong>HPE Training Portal</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">High Priority Escalations</p></div></a>
-            <a href="https://www.internalfb.com/intern/px/p/8SwWC" target="_blank" class="resource-link" style="border-left: 4px solid var(--cro-teal);"><span class="resource-icon">🟢</span><div><strong>CRO Training Portal</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Critical Response Operations</p></div></a>
-        </div>
-        <div class="category-divider"><h3>🤖 Required AI Pathways</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways" target="_blank" class="resource-link"><span class="resource-icon">🏠</span><div><strong>AI4GO Hub (All Pathways)</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Central AI learning portal</p></div></a>
-            <a href="https://www.myworkday.com/facebook/learning/course/85c8cbb1ff0010009163703be2d00000?type=9882927d138b100019b928e75843018d" target="_blank" class="resource-link"><span class="resource-icon">1️⃣</span><div><strong>Foundations Pathway</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">New hires — Workday</p></div></a>
-            <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-2-designer" target="_blank" class="resource-link"><span class="resource-icon">2️⃣</span><div><strong>Designer Pathway</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Required — All teams</p></div></a>
-            <a href="https://sites.google.com/meta.com/ai4golearningportal/ai4go-home/ai-skills-pathways/pathway-3-builder" target="_blank" class="resource-link"><span class="resource-icon">3️⃣</span><div><strong>Builder Pathway</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Required — All teams</p></div></a>
-        </div>
-        <div class="category-divider"><h3>🔧 Tools Training Library</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 10px;">
-            <a href="https://www.internalfb.com/wiki/GRO_Tools_Training_Library/" target="_blank" class="resource-link" style="border-left: 4px solid var(--tools-indigo);"><span class="resource-icon">🔧</span><div><strong>GRO Tools Training Library</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Tiny Training Tapes for 8 core tools</p></div></a>
-            <a href="https://www.internalfb.com/butterfly/form/1928841327564545" target="_blank" class="resource-link"><span class="resource-icon">📝</span><div><strong>Tooling Feedback Form</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Feature requests &amp; tool feedback</p></div></a>
-        </div>
-        <div class="category-divider"><h3>📅 Monthly Resources &amp; Tools</h3></div>
-        <div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-            <a href="https://fburl.com/manus" target="_blank" class="resource-link"><span class="resource-icon">🤖</span><div><strong>Manus Academy</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Self-serve AI learning</p></div></a>
-            <a href="https://docs.google.com/document/d/1ojjoaV4v5xsDRJyu4zREQK70xH4Wq6-620oHoZY8nJY/edit?usp=sharing" target="_blank" class="resource-link"><span class="resource-icon">💻</span><div><strong>Vibe-Coding Guide</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">101 &amp; 201 materials</p></div></a>
-            <a href="https://www.myworkday.com/facebook/email-universal/inst/17815$712/rel-task/2997$10951.htmld" target="_blank" class="resource-link"><span class="resource-icon">📝</span><div><strong>Register: Vibe-Coding 101</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Feb workshop</p></div></a>
-            <a href="https://www.myworkday.com/facebook/email-universal/inst/17815$711/rel-task/2997$10951.htmld" target="_blank" class="resource-link"><span class="resource-icon">📝</span><div><strong>Register: Vibe-Coding 201</strong><p style="font-size: 0.82rem; color: var(--text-secondary);">Feb workshop</p></div></a>
-        </div>
-        <div class="category-divider"><h3>📖 Knowledge Management (Coming Soon)</h3></div>
-        <div class="info-box green"><h4>🚧 KMS Documentation Hub — In Progress</h4><p style="color: var(--text-secondary); font-size: 0.92rem;">The GRO team is working to audit and centralize documentation using the KMS tool for knowledge management at the GRO level. This section will be updated once the migration is ready.</p></div>
-    </div>
-
-</div>
-
-<div class="footer">
-    <p><strong>GRO Training Portal</strong> • Global Response Operations • Built with 🏛️ for the GRO org</p>
-    <p style="margin-top: 6px;">Questions? Reach out to your manager or training lead</p>
-</div>
-
-<script>
-    /* ── NAVIGATION ── */
-    function showSection(sectionId, clickedTab) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.getElementById(sectionId).classList.add('active');
-        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-        if (clickedTab) clickedTab.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleModule(header) {
-        header.classList.toggle('expanded');
-        header.nextElementSibling.classList.toggle('show');
-    }
-
-    /* ── STATUS HELPERS ── */
-    const STATUS_LABELS = {
-        'not-started':    '⬜ Not Started',
-        'in-progress':    '🔄 In Progress',
-        'completed':      '✅ Completed',
-        'not-applicable': '🔵 N/A'
-    };
-    const PATHWAYS = ['foundations', 'designer', 'builder', 'architect'];
-
-    function applyBadge(id, value) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.className = 'status-badge ' + value;
-        el.textContent = STATUS_LABELS[value] || value;
-    }
-
-    function updateWidget(prefix) {
-        let completed = 0;
-        PATHWAYS.forEach(p => {
-            const val = document.getElementById(prefix + '-sel-' + p).value;
-            applyBadge(prefix + '-badge-' + p, val);
-            if (val === 'completed' || val === 'not-applicable') completed++;
-        });
-        const pct = Math.round((completed / PATHWAYS.length) * 100);
-        const bar = document.getElementById(prefix + '-bar');
-        const pctEl = document.getElementById(prefix + '-pct');
-        bar.style.width = pct + '%';
-        pctEl.textContent = pct + '%';
-        bar.classList.toggle('full', pct === 100);
-    }
-
-    function populateWidget(prefix, data) {
-        document.getElementById(prefix + '-user-label').textContent = data.email;
-        PATHWAYS.forEach(p => {
-            document.getElementById(prefix + '-sel-' + p).value = data[p] || 'not-started';
-        });
-        updateWidget(prefix);
-        document.getElementById(prefix + '-email-step').style.display = 'none';
-        document.getElementById(prefix + '-status-step').style.display = 'block';
-    }
-
-    /* ── EMAIL VALIDATION ── */
-    function isMetaEmail(email) {
-        return /^[a-zA-Z0-9._%+\-]+@meta\.com$/.test(email.trim().toLowerCase());
-    }
-
-    /* ── LOAD STATUS FROM SERVER ── */
-    async function loadStatus(prefix) {
-        const emailInput = document.getElementById(prefix + '-email-input');
-        const email = emailInput.value.trim().toLowerCase();
-        const errEl = document.getElementById(prefix + '-email-error');
-        const loadingEl = document.getElementById(prefix + '-loading');
-
-        errEl.style.display = 'none';
-        if (!isMetaEmail(email)) {
-            errEl.textContent = '⚠️ Please enter a valid @meta.com email address.';
-            errEl.style.display = 'block';
-            return;
+    <script>
+        function showSection(sectionId, clickedTab) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            if (clickedTab) clickedTab.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        loadingEl.style.display = 'block';
-        try {
-            const res = await fetch('/api/status?email=' + encodeURIComponent(email));
-            const data = await res.json();
-            loadingEl.style.display = 'none';
-            if (data.error) {
-                errEl.textContent = '⚠️ ' + data.error;
-                errEl.style.display = 'block';
-                return;
-            }
-            // Sync to both widgets
-            populateWidget(prefix, data);
-            const other = prefix === 'home' ? 'steady' : 'home';
-            // Pre-fill the other widget's email too so it's ready
-            document.getElementById(other + '-email-input').value = email;
-            // If the other widget is already in status-step, update it too
-            if (document.getElementById(other + '-status-step').style.display === 'block') {
-                populateWidget(other, data);
-            }
-        } catch (e) {
-            loadingEl.style.display = 'none';
-            errEl.textContent = '⚠️ Could not reach the server. Please try again.';
-            errEl.style.display = 'block';
+        function toggleModule(header) {
+            header.classList.toggle('expanded');
+            header.nextElementSibling.classList.toggle('show');
         }
-    }
-
-    /* ── SAVE STATUS TO SERVER ── */
-    async function saveStatus(prefix) {
-        const email = document.getElementById(prefix + '-user-label').textContent;
-        const saveBtn = document.getElementById(prefix + '-save-btn');
-        const savedMsg = document.getElementById(prefix + '-saved-msg');
-        const errorMsg = document.getElementById(prefix + '-error-msg');
-
-        savedMsg.style.display = 'none';
-        errorMsg.style.display = 'none';
-        saveBtn.disabled = true;
-        saveBtn.textContent = '⏳ Saving…';
-
-        const payload = { email };
-        PATHWAYS.forEach(p => {
-            payload[p] = document.getElementById(prefix + '-sel-' + p).value;
-        });
-
-        try {
-            const res = await fetch('/api/status', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            saveBtn.disabled = false;
-            saveBtn.textContent = '💾 Save My Status';
-            if (data.success) {
-                savedMsg.style.display = 'block';
-                setTimeout(() => { savedMsg.style.display = 'none'; }, 3000);
-                // Sync to the other widget
-                const other = prefix === 'home' ? 'steady' : 'home';
-                if (document.getElementById(other + '-status-step').style.display === 'block') {
-                    PATHWAYS.forEach(p => {
-                        document.getElementById(other + '-sel-' + p).value = payload[p];
-                    });
-                    updateWidget(other);
-                }
-            } else {
-                errorMsg.textContent = '⚠️ ' + (data.error || 'Save failed. Please try again.');
-                errorMsg.style.display = 'block';
-            }
-        } catch (e) {
-            saveBtn.disabled = false;
-            saveBtn.textContent = '💾 Save My Status';
-            errorMsg.textContent = '⚠️ Could not reach the server. Please try again.';
-            errorMsg.style.display = 'block';
-        }
-    }
-
-    /* ── SWITCH USER ── */
-    function switchUser(prefix) {
-        document.getElementById(prefix + '-email-step').style.display = 'block';
-        document.getElementById(prefix + '-status-step').style.display = 'none';
-        document.getElementById(prefix + '-email-input').value = '';
-        document.getElementById(prefix + '-email-error').style.display = 'none';
-    }
-</script>
+    </script>
 
 </body>
 </html>
